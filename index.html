@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fútbol News</title>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#0f0f0f;
+      color:white;
+      min-height:100vh;
+    }
+
+    header{
+      background:#121212;
+      padding:20px 40px;
+      border-bottom:1px solid #222;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    nav h1{
+      color:#00ff88;
+      font-size:28px;
+    }
+
+    nav ul{
+      display:flex;
+      gap:20px;
+      list-style:none;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#00ff88;
+    }
+
+    .hero{
+      padding:60px 40px;
+      text-align:center;
+      background:linear-gradient(to right,#101010,#1a1a1a);
+    }
+
+    .hero h2{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      color:#aaa;
+      max-width:700px;
+      margin:auto;
+      line-height:1.7;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+      padding:40px 20px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+    }
+
+    .card{
+      background:#181818;
+      padding:25px;
+      border-radius:16px;
+      border:1px solid #2b2b2b;
+    }
+
+    .card h2{
+      margin-bottom:20px;
+      color:#00ff88;
+    }
+
+    input, textarea, select{
+      width:100%;
+      padding:14px;
+      margin-bottom:15px;
+      border:none;
+      border-radius:10px;
+      background:#2b2b2b;
+      color:white;
+      font-size:15px;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:#00ff88;
+      color:black;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:16px;
+    }
+
+    .news-container{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+      margin-top:40px;
+    }
+
+    .news-item{
+      background:#181818;
+      border:1px solid #2b2b2b;
+      border-radius:16px;
+      overflow:hidden;
+    }
+
+    .news-item img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+    }
+
+    .news-content{
+      padding:20px;
+    }
+
+    .badge{
+      display:inline-block;
+      background:#00ff88;
+      color:black;
+      padding:6px 12px;
+      border-radius:20px;
+      font-size:13px;
+      font-weight:bold;
+      margin-bottom:10px;
+    }
+
+    footer{
+      margin-top:60px;
+      padding:30px;
+      text-align:center;
+      border-top:1px solid #222;
+      color:#777;
+    }
+
+  </style>
+
+</head>
+<body>
+
+<header>
+
+  <nav>
+
+    <h1>⚽ Fútbol News</h1>
+
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="noticias.html">Noticias</a></li>
+      <li><a href="estadisticas.html">Estadísticas</a></li>
+      <li><a href="social.html">Impacto Social</a></li>
+    </ul>
+
+  </nav>
+
+</header>
+
+<section class="hero">
+
+  <h2>Fútbol sin basura</h2>
+
+  <p>
+    Noticias, estadísticas y opinión sobre fútbol con enfoque directo.
+  </p>
+
+</section>
+
+<div class="container">
+
+  <div class="grid">
+
+    <div class="card">
+
+      <h2>Publicar noticia</h2>
+
+      <input type="text" id="titulo" placeholder="Título">
+
+      <textarea id="descripcion" rows="5" placeholder="Descripción"></textarea>
+
+      <input type="text" id="imagen" placeholder="URL de imagen">
+
+      <select id="categoria">
+        <option value="Liga MX">Liga MX</option>
+        <option value="Champions">Champions</option>
+        <option value="Premier League">Premier League</option>
+        <option value="Racismo">Racismo</option>
+        <option value="Opinión">Opinión</option>
+      </select>
+
+      <button onclick="publicarNoticia()">
+        Publicar noticia
+      </button>
+
+      <p id="status"></p>
+
+    </div>
+
+    <div class="card">
+
+      <h2>Sobre el proyecto</h2>
+
+      <p style="line-height:1.8;color:#ccc;">
+        Sitio deportivo con automatización mediante Telegram y visualización de datos usando D3.js.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="news-container" id="newsContainer"></div>
+
+</div>
+
+<footer>
+  Proyecto web de fútbol • n8n • Telegram • D3.js
+</footer>
+
+<script>
+
+  cargarNoticias();
+
+  async function publicarNoticia(){
+
+    const titulo = document.getElementById("titulo").value;
+    const descripcion = document.getElementById("descripcion").value;
+    const imagen = document.getElementById("imagen").value;
+    const categoria = document.getElementById("categoria").value;
+
+    if(!titulo || !descripcion || !imagen){
+      alert("Completa todos los campos");
+      return;
+    }
+
+    const noticia = {
+      titulo,
+      descripcion,
+      imagen,
+      categoria,
+      fecha:new Date().toLocaleString()
+    };
+
+    await fetch(
+            "https://n8n-production-f82e.up.railway.app/webhook-test/nueva-noticia",
+            {
+              method:"POST",
+              headers:{
+                "Content-Type":"application/json"
+              },
+              body:JSON.stringify(noticia)
+            }
+    );
+
+    guardarNoticia(noticia);
+    agregarNoticia(noticia);
+
+    document.getElementById("status").innerText =
+            "✅ Publicada y enviada a Telegram";
+
+    document.getElementById("titulo").value = "";
+    document.getElementById("descripcion").value = "";
+    document.getElementById("imagen").value = "";
+
+  }
+
+  function agregarNoticia(noticia){
+
+    const container = document.getElementById("newsContainer");
+
+    const div = document.createElement("div");
+
+    div.classList.add("news-item");
+
+    div.innerHTML = `
+
+        <img src="${noticia.imagen}">
+
+        <div class="news-content">
+
+          <span class="badge">${noticia.categoria}</span>
+
+          <h3>${noticia.titulo}</h3>
+
+          <p>${noticia.descripcion}</p>
+
+          <small>${noticia.fecha}</small>
+
+        </div>
+
+      `;
+
+    container.prepend(div);
+
+  }
+
+  function guardarNoticia(noticia){
+
+    const noticias =
+            JSON.parse(localStorage.getItem("noticias")) || [];
+
+    noticias.unshift(noticia);
+
+    localStorage.setItem(
+            "noticias",
+            JSON.stringify(noticias)
+    );
+
+  }
+
+  function cargarNoticias(){
+
+    const noticias =
+            JSON.parse(localStorage.getItem("noticias")) || [];
+
+    noticias.forEach(noticia => {
+      agregarNoticia(noticia);
+    });
+
+  }
+
+</script>
+
+</body>
+</html>
+

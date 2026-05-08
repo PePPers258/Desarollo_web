@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impacto Social</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#0f0f0f;
+            color:white;
+            min-height:100vh;
+        }
+
+        header{
+            padding:20px 40px;
+            border-bottom:1px solid #222;
+            background:#121212;
+            position:sticky;
+            top:0;
+            z-index:100;
+        }
+
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        nav h1{
+            color:#00ff88;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:#00ff88;
+        }
+
+        .hero{
+            padding:70px 20px;
+            text-align:center;
+            background:linear-gradient(to right,#101010,#1a1a1a);
+        }
+
+        .hero h2{
+            font-size:42px;
+            margin-bottom:20px;
+        }
+
+        .hero p{
+            max-width:800px;
+            margin:auto;
+            color:#aaa;
+            line-height:1.8;
+            font-size:18px;
+        }
+
+        .container{
+            max-width:1200px;
+            margin:auto;
+            padding:50px 20px;
+        }
+
+        .section-title{
+            color:#00ff88;
+            margin-bottom:30px;
+            font-size:30px;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:#181818;
+            border:1px solid #2b2b2b;
+            border-radius:18px;
+            overflow:hidden;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-5px);
+        }
+
+        .card img{
+            width:100%;
+            height:230px;
+            object-fit:cover;
+        }
+
+        .content{
+            padding:25px;
+        }
+
+        .badge{
+            display:inline-block;
+            background:#ff3b3b;
+            color:white;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:13px;
+            margin-bottom:15px;
+            font-weight:bold;
+        }
+
+        .content h3{
+            margin-bottom:15px;
+            font-size:24px;
+        }
+
+        .content p{
+            color:#ccc;
+            line-height:1.7;
+            margin-bottom:15px;
+        }
+
+        .date{
+            color:#777;
+            font-size:14px;
+        }
+
+        .info-section{
+            margin-top:60px;
+            background:#181818;
+            padding:40px;
+            border-radius:20px;
+            border:1px solid #2b2b2b;
+        }
+
+        .info-section h2{
+            color:#00ff88;
+            margin-bottom:20px;
+        }
+
+        .info-section p{
+            color:#ccc;
+            line-height:1.9;
+            margin-bottom:15px;
+        }
+
+        footer{
+            margin-top:70px;
+            padding:30px;
+            text-align:center;
+            border-top:1px solid #222;
+            color:#777;
+        }
+
+        @media(max-width:768px){
+
+            .hero h2{
+                font-size:32px;
+            }
+
+            .hero p{
+                font-size:16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+<header>
+
+    <nav>
+
+        <h1>🛑 Impacto Social</h1>
+
+        <div>
+            <a href="index.html">Inicio</a>
+            <a href="noticias.html">Noticias</a>
+            <a href="estadisticas.html">Estadísticas</a>
+        </div>
+
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h2>El fútbol también refleja problemas sociales</h2>
+
+    <p>
+        Aunque el fútbol une a millones de personas,
+        también existen casos de racismo, discriminación,
+        violencia y abuso dentro y fuera de los estadios.
+        Esta sección busca visibilizar algunas situaciones
+        recientes relacionadas con estos temas.
+    </p>
+
+</section>
+
+<div class="container">
+
+    <h2 class="section-title">
+        Noticias recientes
+    </h2>
+
+    <div class="cards">
+
+        <!-- CARD 1 -->
+        <div class="card">
+
+            <img src="data:image/webp;base64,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">
+
+            <div class="content">
+
+          <span class="badge">
+            Racismo
+          </span>
+
+                <h3>
+                    Vinicius Jr vuelve a denunciar insultos racistas
+                </h3>
+
+                <p>
+                    El jugador brasileño volvió a pronunciarse
+                    sobre los actos racistas ocurridos en estadios
+                    españoles, exigiendo sanciones más fuertes
+                    y mayor acción por parte de las autoridades.
+                </p>
+
+                <div class="date">
+                    2026
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="card">
+
+
+            <img src="https://tse2.mm.bing.net/th/id/OIP.RFFPPNpjbyPqmWN3_eMkSQHaE8?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3">
+
+            <div class="content">
+
+          <span class="badge">
+            Discriminación
+          </span>
+
+                <h3>
+                    UEFA investiga comportamiento de aficionados
+                </h3>
+
+                <p>
+                    La UEFA abrió una investigación luego de
+                    reportes sobre cánticos discriminatorios
+                    durante un encuentro internacional en Europa.
+                </p>
+
+                <div class="date">
+                    2026
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card">
+
+            <img src="https://www.telegraph.co.uk/content/dam/football/2016/09/26/fifa-racism_trans_NvBQzQNjv4BqqVzuuqpFlyLIwiB6NTmJwfSVWeZ_vEN7c6bHu2jJnT8.jpg?imwidth=450">
+
+            <div class="content">
+
+          <span class="badge">
+            Impacto Social
+          </span>
+
+                <h3>
+                    Clubes lanzan campañas contra el odio
+                </h3>
+
+                <p>
+                    Diferentes clubes y organizaciones deportivas
+                    impulsaron campañas para combatir el racismo,
+                    promover la inclusión y generar conciencia
+                    dentro del deporte.
+                </p>
+
+                <div class="date">
+                    2026
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="info-section">
+
+        <h2>
+            ¿Por qué incluir este tema en el proyecto?
+        </h2>
+
+        <p>
+            El fútbol no solo es entretenimiento. También
+            refleja situaciones sociales reales que afectan
+            a jugadores y aficionados alrededor del mundo.
+        </p>
+
+        <p>
+            Este proyecto busca informar sobre el deporte,
+            pero también mostrar cómo el racismo y la
+            discriminación siguen presentes en muchos
+            escenarios deportivos.
+        </p>
+
+        <p>
+            Además de resultados y estadísticas, la página
+            pretende generar conciencia sobre la importancia
+            del respeto y la inclusión dentro del fútbol.
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+
+    Proyecto web de fútbol • Impacto social • Racismo en el deporte
+
+</footer>
+
+</body>
+</html>

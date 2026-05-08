@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas</title>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <style>
+
+        body{
+            background:#0f0f0f;
+            color:white;
+            font-family:Arial;
+            margin:0;
+            padding:40px;
+        }
+
+        a{
+            color:#00ff88;
+            text-decoration:none;
+        }
+
+        svg{
+            background:#181818;
+            border-radius:20px;
+            padding:20px;
+            margin-top:40px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<h1>📊 Estadísticas</h1>
+
+<a href="index.html">← Volver</a>
+
+<svg width="100%" height="500"></svg>
+
+<script>
+
+    const noticias =
+        JSON.parse(localStorage.getItem("noticias")) || [];
+
+    const conteo = {};
+
+    noticias.forEach(noticia => {
+
+        if(conteo[noticia.categoria]){
+            conteo[noticia.categoria]++;
+        }else{
+            conteo[noticia.categoria] = 1;
+        }
+
+    });
+
+    const data = Object.entries(conteo).map(
+        ([categoria,cantidad]) => ({
+            categoria,
+            cantidad
+        })
+    );
+
+    const svg = d3.select("svg");
+
+    const width = 900;
+    const height = 450;
+    const margin = 50;
+
+    svg.attr("viewBox",`0 0 ${width} ${height}`);
+
+    const x = d3.scaleBand()
+        .domain(data.map(d => d.categoria))
+        .range([margin,width-margin])
+        .padding(0.3);
+
+    const y = d3.scaleLinear()
+        .domain([0,d3.max(data,d => d.cantidad) || 5])
+        .range([height-margin,margin]);
+
+    svg.selectAll("rect")
+        .data(data)
+        .enter()
+        .append("rect")
+        .attr("x",d => x(d.categoria))
+        .attr("y",d => y(d.cantidad))
+        .attr("width",x.bandwidth())
+        .attr("height",d => height-margin-y(d.cantidad))
+        .attr("fill","#00ff88");
+
+    svg.append("g")
+        .attr("transform",`translate(0,${height-margin})`)
+        .call(d3.axisBottom(x))
+        .attr("color","white");
+
+    svg.append("g")
+        .attr("transform",`translate(${margin},0)`)
+        .call(d3.axisLeft(y))
+        .attr("color","white");
+
+</script>
+
+</body>
+</html>
